@@ -1,16 +1,3 @@
-// O canal de relato só deve ser conectado após aprovação e acompanhamento pela escola.
-const SCHOOL_REPORT_FORM_URL = "";
-const reportLink = document.getElementById("reportLink");
-if (SCHOOL_REPORT_FORM_URL.trim()) {
-  reportLink.href = SCHOOL_REPORT_FORM_URL;
-  reportLink.target = "_blank";
-  reportLink.rel = "noopener noreferrer";
-} else {
-  reportLink.addEventListener("click", event => {
-    event.preventDefault();
-    alert("O canal oficial de relatos ainda não foi configurado. Procure um professor, a coordenação ou outro adulto de confiança.");
-  });
-}
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
 menuToggle.addEventListener("click", () => {
@@ -29,7 +16,9 @@ const quiz = [
  {q:"Qual é uma boa forma de apoiar alguém?",a:["Ouvir sem julgar e ajudar a procurar um adulto de confiança.","Exigir que conte todos os detalhes em público.","Dizer que é exagero."],correct:0,why:"Escute, respeite os limites da pessoa e ajude a buscar apoio."},
  {q:"No grupo da turma, alguém compartilha uma foto de um colega para fazer piada. O que fazer?",a:["Repassar a foto para outros grupos.","Não compartilhar, apoiar a pessoa e avisar um adulto responsável.","Incentivar a brincadeira para não ficar de fora."],correct:1,why:"Não espalhar a exposição evita aumentar o alcance da humilhação. Apoiar e procurar ajuda é uma atitude responsável."},
  {q:"No intervalo, você percebe que um estudante é sempre excluído e recebe apelidos que o deixam desconfortável. Qual atitude ajuda?",a:["Dizer que é frescura e que precisa se acostumar.","Acompanhar a brincadeira para não virar alvo também.","Aproximar-se com respeito e conversar com um adulto de confiança."],correct:2,why:"Acolher sem pressionar e buscar apoio de um adulto ajuda a pessoa a não enfrentar a situação sozinha."},
- {q:"Você recebe uma mensagem ofensiva sobre alguém da escola. O que é mais responsável fazer?",a:["Não participar, não encaminhar e procurar orientação.","Responder com uma ofensa ainda pior.","Publicar a conversa para todo mundo comentar."],correct:0,why:"Não alimentar a situação reduz a propagação do dano. Preserve a mensagem se for necessário mostrá-la a um adulto responsável."}
+ {q:"Você recebe uma mensagem ofensiva sobre alguém da escola. O que é mais responsável fazer?",a:["Não participar, não encaminhar e procurar orientação.","Responder com uma ofensa ainda pior.","Publicar a conversa para todo mundo comentar."],correct:0,why:"Não alimentar a situação reduz a propagação do dano. Preserve a mensagem se for necessário mostrá-la a um adulto responsável."},
+ {q:"Dois colegas discordam uma vez sobre uma atividade e conseguem conversar em condições semelhantes. Isso, por si só, caracteriza bullying?",a:["Sim, qualquer discordância é bullying.","Não necessariamente; um conflito pontual não é o mesmo que intimidação repetida com desequilíbrio de poder.","Sim, desde que outras pessoas tenham visto."],correct:1,why:"Um desentendimento isolado pode ser um conflito. Bullying envolve repetição e desequilíbrio de poder, embora qualquer conflito deva ser tratado com respeito."},
+ {q:"Uma pessoa conta que está sofrendo intimidação, mas pede que você não espalhe a história. Como agir?",a:["Publicar o caso para chamar atenção.","Prometer segredo absoluto, mesmo se houver risco.","Ouvir com respeito, não divulgar e ajudar a procurar um adulto de confiança."],correct:2,why:"Respeite a privacidade e não exponha a pessoa. Se houver risco ou necessidade de proteção, procure um adulto responsável e explique que talvez seja preciso compartilhar o mínimo necessário para conseguir ajuda."}
 ];
 let current=0,selected=null,score=0;
 const qEl=document.getElementById("question"),aEl=document.getElementById("answers"),countEl=document.getElementById("questionCount"),progressEl=document.getElementById("progress"),feedbackEl=document.getElementById("feedback"),nextBtn=document.getElementById("nextQuestion");
