@@ -140,3 +140,10 @@ body.dark-mode .support aside p{color:#eee5f7}
 body.dark-mode .topbar nav{color:#e3d8ed}
 body.dark-mode .heading h2{color:#f1e8fa}
 body.dark-mode .symbol{background:#352545;color:#d2b5f7}
+
+
+/* Resultado do quiz: mensagem ampliada e sem botão de reinício */
+.quiz-result-note{font-size:19px;line-height:1.9;padding:25px 26px;margin-top:22px}
+.quiz-result-note strong{font-size:20px}
+.result-copy{font-size:18px;line-height:1.85}
+@media(max-width:600px){.quiz-result-note{font-size:17px;line-height:1.8;padding:20px}.quiz-result-note strong{font-size:18px}}
