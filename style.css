@@ -174,3 +174,27 @@ body.dark-mode .symbol{background:#352545;color:#d2b5f7}
 .scene-bottom i{width:4px;height:4px;border-radius:50%;background:#bd96f3}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:10px}.hero-art.bullying-art{height:430px;margin-top:15px}.student-scene{max-width:410px}}
 @media(max-width:480px){.hero-art.bullying-art{transform:none;margin:10px -8px 0;height:390px}.student-scene{height:300px}.student{transform:scale(.78);transform-origin:bottom center}.student-alone{left:12px;transform:scale(.74)}.student-left{right:88px;transform:scale(.68)}.student-right{right:10px;transform:scale(.68)}.speech-bubble{top:38px;left:10px;font-size:9px}.support-message{top:30px;right:10px;font-size:9px}.tag-one{right:-4px;top:95px}.tag-two{left:-4px;bottom:85px}.tag-three{right:2px;bottom:31px}.scene-label{font-size:8px;letter-spacing:1px}}
+
+/* Aba Denuncie e janela de relato — demonstração sem envio ou armazenamento */
+.nav-report{border:1px solid #b88af6;border-radius:8px;padding:8px 13px;background:#8a55c9;color:white;font:700 13px 'DM Sans';cursor:pointer}
+.nav-report:hover{background:#a16aef}
+.report-modal{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:18px}
+.report-modal.open{display:flex}
+.report-backdrop{position:absolute;inset:0;background:#08050dcc;backdrop-filter:blur(7px)}
+.report-dialog{position:relative;width:min(620px,100%);max-height:min(92vh,900px);overflow:auto;background:#1c1326;color:#f4edf9;border:1px solid #8b65ad;border-radius:20px;padding:34px;box-shadow:0 28px 90px #0009}
+.report-close{position:absolute;right:18px;top:12px;border:0;background:transparent;color:#eee;font-size:30px;cursor:pointer}
+.report-dialog h2{font:800 clamp(28px,4vw,38px)/1.15 Manrope;margin:13px 35px 10px 0}
+.report-intro{font-size:14px;color:#c9bdd4;line-height:1.7}
+.editable-support{margin:18px 0 23px;padding:16px;border:1px solid #8c68ae;border-left:4px solid #b78be9;border-radius:10px;background:#2a1c39;color:#e8dcf3;font-size:13px;line-height:1.75}
+.report-dialog form{display:grid;gap:9px}
+.report-dialog label{font-size:13px;font-weight:700;color:#e8d9f7;margin-top:8px}
+.report-dialog input,.report-dialog textarea,.report-dialog select{width:100%;border:1px solid #624a76;border-radius:9px;background:#120d1b;color:#f5effa;padding:13px;font:14px 'DM Sans';outline:none}
+.report-dialog input:focus,.report-dialog textarea:focus,.report-dialog select:focus{border-color:#c19af2;box-shadow:0 0 0 3px #b88af622}
+.report-dialog textarea{resize:vertical;min-height:110px}
+.report-dialog select option{background:#1c1326}
+.report-privacy-note{padding:13px;border-radius:9px;background:#382333;border:1px solid #84546a;color:#f0dce5;font-size:12px;line-height:1.65}
+.report-form-status{min-height:0;color:#d5b9ff;font-size:13px;line-height:1.6}
+.report-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.report-cancel{background:transparent;border:1px solid #765b8b;color:#eee}
+body.modal-open{overflow:hidden}
+@media(max-width:800px){.topbar nav .nav-report{align-self:flex-start}.report-dialog{padding:27px 21px}}
