@@ -78,3 +78,30 @@ body{background:#f8f6fb}
 @media(max-width:850px){.path-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.experience,.path-section{padding:75px 20px}.myth-grid{grid-template-columns:1fr}.myth-card{min-height:190px}.path-grid{grid-template-columns:1fr}.path-card{min-height:175px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Acessibilidade: tipografia ampliada e leitura mais confortável */
+body{font-size:18px;line-height:1.75}
+.topbar nav{font-size:15px}
+.hero-content>p,.manifesto-inner>p,.heading>p,.experience-head p,.path-title p{font-size:18px;line-height:1.8}
+.card p,.action-card ul,.support-panel p,.report p{font-size:16px;line-height:1.75}
+.callout p{font-size:16px;line-height:1.75}
+.myth-card strong{font-size:21px}
+.myth-reveal{font-size:16px;line-height:1.8}
+.path-card b{font-size:19px}
+.path-card small{font-size:15px;line-height:1.7}
+.privacy{font-size:14px;line-height:1.75}
+.answer{font-size:16px;line-height:1.6;padding:16px 18px}
+.quiz-top{font-size:11px}
+.quiz-box h3{font-size:24px;line-height:1.5}
+.quiz-footer span,.result-copy{font-size:15px;line-height:1.7}
+.btn{font-size:14px}
+.eyebrow{font-size:11px}
+footer p{font-size:14px}
+@media(max-width:600px){
+ body{font-size:17px}
+ .hero-content>p,.manifesto-inner>p,.heading>p,.experience-head p,.path-title p{font-size:17px}
+ .hero h1{line-height:1.08}
+ .myth-card strong{font-size:20px}
+ .quiz-box h3{font-size:21px}
+}
