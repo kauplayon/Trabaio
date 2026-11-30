@@ -55,3 +55,13 @@ const revealTargets=document.querySelectorAll(".section,.manifesto,.final,.card,
 revealTargets.forEach(el=>el.classList.add("reveal"));
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target);}}),{threshold:.12});
 revealTargets.forEach(el=>revealObserver.observe(el));
+
+/* Cartões de mito ou fato: revelam a explicação sem recolher dados. */
+document.querySelectorAll(".myth-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const expanded=card.getAttribute("aria-expanded")==="true";
+    card.setAttribute("aria-expanded",String(!expanded));
+    const action=card.querySelector(".myth-action");
+    action.childNodes[0].textContent=expanded?"TOQUE PARA REVELAR ":"REVELAÇÃO ";
+  });
+});
