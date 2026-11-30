@@ -1,3 +1,24 @@
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = themeToggle.querySelector(".theme-icon");
+const themeLabel = themeToggle.querySelector(".theme-label");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+function applyTheme(theme, save = true) {
+  const dark = theme === "dark";
+  document.body.classList.toggle("dark-mode", dark);
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
+  themeIcon.textContent = dark ? "☀" : "☾";
+  themeLabel.textContent = dark ? "Modo claro" : "Modo escuro";
+  themeMeta.setAttribute("content", dark ? "#100c16" : "#160d22");
+  if (save) { try { localStorage.setItem("sua-voz-theme", theme); } catch (_) {} }
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("sua-voz-theme") || "light"; } catch (_) {}
+applyTheme(savedTheme, false);
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.body.classList.contains("dark-mode") ? "light" : "dark");
+});
+
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
 menuToggle.addEventListener("click", () => {
@@ -20,7 +41,7 @@ const quiz = [
  {q:"Dois colegas discordam uma vez sobre uma atividade e conseguem conversar em condições semelhantes. Isso, por si só, caracteriza bullying?",a:["Sim, qualquer discordância é bullying.","Não necessariamente; um conflito pontual não é o mesmo que intimidação repetida com desequilíbrio de poder.","Sim, desde que outras pessoas tenham visto."],correct:1,why:"Um desentendimento isolado pode ser um conflito. Bullying envolve repetição e desequilíbrio de poder, embora qualquer conflito deva ser tratado com respeito."},
  {q:"Uma pessoa conta que está sofrendo intimidação, mas pede que você não espalhe a história. Como agir?",a:["Publicar o caso para chamar atenção.","Prometer segredo absoluto, mesmo se houver risco.","Ouvir com respeito, não divulgar e ajudar a procurar um adulto de confiança."],correct:2,why:"Respeite a privacidade e não exponha a pessoa. Se houver risco ou necessidade de proteção, procure um adulto responsável e explique que talvez seja preciso compartilhar o mínimo necessário para conseguir ajuda."}
 ];
-let current=0,selected=null,score=0;
+let current=0,selected=null,score=0,quizFinished=false;
 const qEl=document.getElementById("question"),aEl=document.getElementById("answers"),countEl=document.getElementById("questionCount"),progressEl=document.getElementById("progress"),feedbackEl=document.getElementById("feedback"),nextBtn=document.getElementById("nextQuestion");
 function renderQuestion(){
  const item=quiz[current];selected=null;countEl.textContent=`PERGUNTA ${current+1} DE ${quiz.length}`;progressEl.style.width=`${((current+1)/quiz.length)*100}%`;qEl.textContent=item.q;aEl.innerHTML="";feedbackEl.textContent="Escolha uma resposta para continuar.";nextBtn.disabled=true;nextBtn.textContent=current===quiz.length-1?"Ver resultado":"Próxima →";
@@ -31,10 +52,15 @@ function chooseAnswer(index){
  if(index===item.correct){score++;feedbackEl.textContent="Resposta correta! "+item.why;}else feedbackEl.textContent="Ainda dá para aprender. "+item.why;nextBtn.disabled=false;
 }
 nextBtn.addEventListener("click",()=>{
+ if(quizFinished){current=0;score=0;quizFinished=false;renderQuestion();return;}
  if(selected===null)return;
  if(current<quiz.length-1){current++;renderQuestion();return;}
- qEl.textContent=`Você acertou ${score} de ${quiz.length} perguntas!`;aEl.innerHTML="<p class='result-copy'>Conhecimento ajuda a reconhecer o problema e escolher atitudes de respeito. Compartilhe o que aprendeu.</p>";countEl.textContent="QUIZ CONCLUÍDO";progressEl.style.width="100%";feedbackEl.textContent="Obrigado por participar.";nextBtn.textContent="Refazer quiz";nextBtn.disabled=false;
- nextBtn.onclick=()=>{current=0;score=0;nextBtn.onclick=null;renderQuestion();};
+ quizFinished=true;
+ qEl.textContent=`Você acertou ${score} de ${quiz.length} perguntas!`;
+ aEl.innerHTML="<p class='result-copy'>Conhecimento ajuda a reconhecer o problema e escolher atitudes de respeito. Compartilhe o que aprendeu.</p><div class='quiz-result-note'><strong>Uma mensagem importante:</strong> Não pratique bullying. Não use palavras ou atitudes para humilhar, excluir ou intimidar alguém. Respeite as diferenças, não incentive agressões e procure ajuda de um adulto responsável quando presenciar uma situação. Todo mundo merece estudar em um ambiente seguro e acolhedor.</div>";
+ countEl.textContent="QUIZ CONCLUÍDO";progressEl.style.width="100%";
+ feedbackEl.textContent="Leve essa mensagem com você: respeito também se demonstra nas atitudes do dia a dia.";
+ nextBtn.textContent="Refazer quiz";nextBtn.disabled=false;
 });
 renderQuestion();
 /* Navegação e pequenos recursos de interação */
