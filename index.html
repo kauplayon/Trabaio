@@ -15,7 +15,7 @@
   <a class="brand" href="#inicio"><img class="brand-logo" src="logo.svg" alt=""><span>SUA VOZ <b>IMPORTA</b></span></a>
   <div class="header-controls"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Modo escuro</span></button>
   <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button></div>
-  <nav id="nav"><a href="#explore">Explore</a><a href="#entenda">Entenda</a><a href="#como-agir">Como agir</a><a href="#apoio">Peça ajuda</a><a href="#quiz">Quiz</a></nav>
+  <nav id="nav"><a href="#explore">Explore</a><a href="#entenda">Entenda</a><a href="#como-agir">Como agir</a><a href="#apoio">Peça ajuda</a><a href="#quiz">Quiz</a><button class="nav-report" type="button" id="openReport">Denuncie</button></nav>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -90,5 +90,34 @@
 <section class="final"><span class="eyebrow">RESPEITO É RESPONSABILIDADE DE TODOS</span><h2>Não pratique. Não incentive.<br><em>Não ignore.</em></h2><p>Seja parte da mudança que você quer ver na sua escola.</p><a class="btn light" href="#inicio">Voltar ao início ↑</a></section>
 </main>
 <footer><a class="brand" href="#inicio"><img class="brand-logo" src="logo.svg" alt=""><span>SUA VOZ <b>IMPORTA</b></span></a><p>Campanha escolar de conscientização e prevenção ao bullying.</p><small>FEITO PARA PROMOVER RESPEITO, EMPATIA E ACOLHIMENTO.</small></footer>
+ 
+<div class="report-modal" id="reportModal" aria-hidden="true">
+  <div class="report-backdrop" data-close-report></div>
+  <section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <button class="report-close" type="button" aria-label="Fechar janela" data-close-report>×</button>
+    <span class="eyebrow">CANAL DE ACOLHIMENTO</span>
+    <h2 id="reportTitle">Conte o que aconteceu.</h2>
+    <p class="report-intro">Preencha os campos abaixo para organizar o que deseja contar. Você não precisa escrever nada que não se sinta confortável em compartilhar.</p>
+    <div class="editable-support" id="reportSupportText">Como funciona o apoio: procure um professor, coordenador ou adulto de confiança para conversar em particular. A pessoa responsável deve ouvir sem julgamentos, respeitar sua privacidade e explicar quais serão os próximos passos. Se houver risco à segurança de alguém, um adulto responsável deverá ajudar a proteger a pessoa.</div>
+    <form id="reportForm">
+      <label for="reportName">Seu nome (opcional)</label>
+      <input id="reportName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Como podemos chamar você?">
+      <label for="reportDescription">Descrição do ocorrido</label>
+      <textarea id="reportDescription" name="description" rows="4" maxlength="1500" required placeholder="Conte, se quiser, o que aconteceu. Evite incluir dados pessoais de outras pessoas."></textarea>
+      <label for="reportSupport">Que tipo de apoio você gostaria de receber?</label>
+      <select id="reportSupport" name="support" required>
+        <option value="">Selecione uma opção</option>
+        <option>Conversar em particular com um adulto da escola</option>
+        <option>Orientação sobre como agir</option>
+        <option>Ajuda para comunicar a situação à coordenação</option>
+        <option>Apoio para outra pessoa</option>
+        <option>Ainda não sei</option>
+      </select>
+      <p class="report-privacy-note"><strong>Atenção:</strong> este formulário é apenas uma demonstração. Ele não envia nem salva suas respostas e a escola não receberá este relato. Para pedir ajuda de verdade, converse diretamente com um professor, coordenador, familiar ou adulto de confiança.</p>
+      <div class="report-form-status" id="reportFormStatus" role="status" aria-live="polite"></div>
+      <div class="report-actions"><button class="btn outline report-cancel" type="button" data-close-report>Cancelar</button><button class="btn primary" type="submit">Concluir</button></div>
+    </form>
+  </section>
+</div>
 <script src="script.js"></script>
 </body></html>
