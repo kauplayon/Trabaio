@@ -52,15 +52,14 @@ function chooseAnswer(index){
  if(index===item.correct){score++;feedbackEl.textContent="Resposta correta! "+item.why;}else feedbackEl.textContent="Ainda dá para aprender. "+item.why;nextBtn.disabled=false;
 }
 nextBtn.addEventListener("click",()=>{
- if(quizFinished){current=0;score=0;quizFinished=false;renderQuestion();return;}
  if(selected===null)return;
  if(current<quiz.length-1){current++;renderQuestion();return;}
  quizFinished=true;
  qEl.textContent=`Você acertou ${score} de ${quiz.length} perguntas!`;
- aEl.innerHTML="<p class='result-copy'>Conhecimento ajuda a reconhecer o problema e escolher atitudes de respeito. Compartilhe o que aprendeu.</p><div class='quiz-result-note'><strong>Uma mensagem importante:</strong> Não pratique bullying. Não use palavras ou atitudes para humilhar, excluir ou intimidar alguém. Respeite as diferenças, não incentive agressões e procure ajuda de um adulto responsável quando presenciar uma situação. Todo mundo merece estudar em um ambiente seguro e acolhedor.</div>";
+  aEl.innerHTML="<p class='result-copy'>Chegar ao fim deste quiz é uma oportunidade de transformar informação em atitude. Reconhecer o bullying é importante, mas fazer escolhas respeitosas todos os dias é o que ajuda a construir uma escola mais segura para todos.</p><div class='quiz-result-note'><strong>Uma mensagem importante:</strong><br><br>Não pratique bullying. Não use apelidos ofensivos, palavras ou atitudes para humilhar, excluir, ameaçar ou intimidar alguém. O que parece uma brincadeira para uma pessoa pode causar sofrimento para outra. Respeite as diferenças, pense antes de falar e não incentive agressões — nem presencialmente, nem pela internet. Se presenciar uma situação, não ria, não compartilhe e não incentive. Ofereça apoio com respeito e procure um professor, coordenador ou adulto de confiança. Se você percebeu que magoou alguém, interrompa a atitude, reconheça o impacto e procure mudar seu comportamento. Ninguém merece sentir medo ou ser excluído na escola. Todos têm o direito de aprender em um ambiente seguro, respeitoso e acolhedor. <strong>Bullying não é brincadeira. Respeito é responsabilidade de todos.</strong></div>";
  countEl.textContent="QUIZ CONCLUÍDO";progressEl.style.width="100%";
  feedbackEl.textContent="Leve essa mensagem com você: respeito também se demonstra nas atitudes do dia a dia.";
- nextBtn.textContent="Refazer quiz";nextBtn.disabled=false;
+ nextBtn.hidden=true;
 });
 renderQuestion();
 /* Navegação e pequenos recursos de interação */
