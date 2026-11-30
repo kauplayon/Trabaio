@@ -79,3 +79,36 @@ document.querySelectorAll(".myth-card").forEach(card=>{
     action.childNodes[0].textContent=expanded?"TOQUE PARA REVELAR ":"REVELAÇÃO ";
   });
 });
+
+/*
+ * TEXTO DE APOIO EDITÁVEL:
+ * Para mudar a orientação exibida na janela "Denuncie", edite somente o texto abaixo.
+ */
+const REPORT_SUPPORT_MESSAGE = "Como funciona o apoio: procure um professor, coordenador ou adulto de confiança para conversar em particular. A pessoa responsável deve ouvir sem julgamentos, respeitar sua privacidade e explicar quais serão os próximos passos. Se houver risco à segurança de alguém, um adulto responsável deverá ajudar a proteger a pessoa.";
+const reportModal=document.getElementById("reportModal");
+const openReportButton=document.getElementById("openReport");
+const reportForm=document.getElementById("reportForm");
+const reportSupportText=document.getElementById("reportSupportText");
+const reportStatus=document.getElementById("reportFormStatus");
+if(reportModal&&openReportButton&&reportForm){
+  reportSupportText.textContent=REPORT_SUPPORT_MESSAGE;
+  function openReport(){
+    reportModal.classList.add("open");
+    reportModal.setAttribute("aria-hidden","false");
+    document.body.classList.add("modal-open");
+    document.getElementById("reportName").focus();
+  }
+  function closeReport(){
+    reportModal.classList.remove("open");
+    reportModal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("modal-open");
+    openReportButton.focus();
+  }
+  openReportButton.addEventListener("click",openReport);
+  reportModal.querySelectorAll("[data-close-report]").forEach(button=>button.addEventListener("click",closeReport));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&reportModal.classList.contains("open"))closeReport();});
+  reportForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    reportStatus.textContent="Este formulário é apenas demonstrativo: suas respostas não foram enviadas nem salvas. Para receber apoio, converse diretamente com um adulto de confiança ou com a coordenação da escola.";
+  });
+}
