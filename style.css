@@ -147,3 +147,30 @@ body.dark-mode .symbol{background:#352545;color:#d2b5f7}
 .quiz-result-note strong{font-size:20px}
 .result-copy{font-size:18px;line-height:1.85}
 @media(max-width:600px){.quiz-result-note{font-size:17px;line-height:1.8;padding:20px}.quiz-result-note strong{font-size:18px}}
+
+
+/* HERO REFEITO: comunicação visual diretamente ligada ao bullying */
+.hero{grid-template-columns:1fr 1fr;gap:35px}
+.hero-art.bullying-art{height:490px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.bullying-art .scene-glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#a66be7;filter:blur(110px);opacity:.25}
+.scene-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;font-size:9px;letter-spacing:1.8px;color:#d7c1f0;border:1px solid #b78be755;border-radius:30px;padding:10px 15px;background:#251532cc}
+.student-scene{position:relative;width:min(440px,100%);height:340px;border:1px solid #b78be755;border-radius:24px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:0 25px 70px #0005;backdrop-filter:blur(8px)}
+.student{position:absolute;bottom:74px;width:100px;height:180px;display:flex;align-items:center;flex-direction:column}
+.student-head{width:54px;height:54px;border-radius:50%;background:#e8c4ac;border:3px solid #f4d7c4;box-shadow:0 0 0 8px #ffffff0b}
+.student-body{width:82px;height:112px;margin-top:9px;border-radius:28px 28px 13px 13px;background:linear-gradient(145deg,#a879e9,#69419a)}
+.student-alone{left:40px;transform:scale(.92);opacity:.82}
+.student-alone .student-body{background:linear-gradient(145deg,#7289b8,#405579)}
+.student-left{right:115px;bottom:84px;transform:scale(.82)}
+.student-left .student-body{background:linear-gradient(145deg,#d28bb5,#925477)}
+.student-right{right:30px;bottom:84px;transform:scale(.82)}
+.student-right .student-body{background:linear-gradient(145deg,#75b7b0,#397c78)}
+.student-caption{position:absolute;bottom:-25px;white-space:nowrap;font-size:8px;letter-spacing:1px;color:#cdb4e8}
+.speech-bubble{position:absolute;top:40px;left:28px;padding:11px 13px;border:1px solid #d3b4f177;border-radius:12px;background:#261633;color:#f2e7fb;font-size:10px;box-shadow:0 10px 25px #0003}
+.speech-bubble:after{content:"";position:absolute;bottom:-7px;left:25px;width:12px;height:12px;background:#261633;border-right:1px solid #d3b4f177;border-bottom:1px solid #d3b4f177;transform:rotate(45deg)}
+.support-message{position:absolute;right:20px;top:35px;max-width:145px;text-align:center;padding:11px 13px;border-radius:10px;background:#4b2d66;border:1px solid #c5a2ff88;color:#f5eaff;font:700 10px Manrope;letter-spacing:.6px}
+.issue-tag{position:absolute;padding:8px 12px;border:1px solid #c5a2ff77;border-radius:8px;background:#241431;color:#e2cdf8;font-size:9px;font-weight:700;letter-spacing:1px;box-shadow:0 10px 24px #0004}
+.tag-one{top:100px;right:-10px}.tag-two{bottom:95px;left:-15px}.tag-three{bottom:35px;right:15px}
+.scene-bottom{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;color:#cbb2e5;font-size:8px;font-weight:700;letter-spacing:1.2px}
+.scene-bottom i{width:4px;height:4px;border-radius:50%;background:#bd96f3}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:10px}.hero-art.bullying-art{height:430px;margin-top:15px}.student-scene{max-width:410px}}
+@media(max-width:480px){.hero-art.bullying-art{transform:none;margin:10px -8px 0;height:390px}.student-scene{height:300px}.student{transform:scale(.78);transform-origin:bottom center}.student-alone{left:12px;transform:scale(.74)}.student-left{right:88px;transform:scale(.68)}.student-right{right:10px;transform:scale(.68)}.speech-bubble{top:38px;left:10px;font-size:9px}.support-message{top:30px;right:10px;font-size:9px}.tag-one{right:-4px;top:95px}.tag-two{left:-4px;bottom:85px}.tag-three{right:2px;bottom:31px}.scene-label{font-size:8px;letter-spacing:1px}}
