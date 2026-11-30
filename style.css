@@ -44,3 +44,37 @@ body{background:#f8f6fb}
 @keyframes orbit{to{transform:rotateX(68deg) rotateZ(335deg)}}@keyframes floatCore{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes corePulse{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.18);opacity:0}}@keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:800px){.hero{min-height:unset;padding-top:75px}.hero-art{height:370px}.manifesto{grid-template-columns:1fr;gap:35px;padding-top:75px;padding-bottom:75px}.manifesto-side{max-width:450px}.hero h1{font-size:57px}.scenario-section{padding:75px 22px}}
 @media(max-width:480px){.hero h1{font-size:47px;letter-spacing:-2.5px}.hero-art{transform:scale(.85);margin:-5px -30px;height:320px}.hero-core{width:205px;height:205px}.orbit-a{width:330px;height:330px}.orbit-b{height:370px}.hero-chip{font-size:8px}.manifesto h2{font-size:58px}.scenario-card{padding:23px}.scenario-card h3{font-size:22px}}
+
+/* NOVA CAMADA DE EXPLORAÇÃO */
+.experience{padding:105px max(8vw,26px);background:radial-gradient(ellipse at 15% 15%,#342044,#160f20 62%);color:#fff;position:relative;overflow:hidden}
+.experience:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(120deg,#000,transparent 75%)}
+.experience-head{max-width:720px;margin:0 auto 42px;text-align:center;position:relative}
+.experience-head h2,.path-title h2{font:800 clamp(38px,5vw,58px)/1.08 Manrope;letter-spacing:-2px;margin:15px 0}
+.experience-head h2 em{font-style:normal;color:#c8a5fa}
+.experience-head p,.path-title p{color:#c4b7d0;font-size:14px}
+.myth-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:15px;position:relative}
+.myth-card{min-height:220px;text-align:left;padding:25px;border-radius:16px;border:1px solid #72538c;background:linear-gradient(145deg,#2a1c38,#1d1428);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:15px;transition:transform .25s,border-color .25s,background .25s}
+.myth-card:hover{transform:translateY(-5px);border-color:#c29bf5;background:linear-gradient(145deg,#352247,#21152f)}
+.myth-tag{font-size:9px;letter-spacing:2px;color:#c7a4f5;font-weight:700}
+.myth-card strong{font:700 19px/1.4 Manrope;max-width:440px}
+.myth-reveal{display:none;color:#d2c4df;font-size:13px;line-height:1.7;border-top:1px solid #59436d;padding-top:14px}
+.myth-action{margin-top:auto;font-size:9px;letter-spacing:1.4px;color:#bda0dc;display:flex;width:100%;justify-content:space-between}
+.myth-action b{font-size:17px}
+.myth-card[aria-expanded="true"]{background:linear-gradient(145deg,#39244e,#21152f);border-color:#bd96f3}
+.myth-card[aria-expanded="true"] .myth-reveal{display:block;animation:revealIn .3s ease}
+.myth-card[aria-expanded="true"] .myth-action b{transform:rotate(45deg)}
+.path-section{padding:100px max(8vw,26px);background:#f7f3fa}
+.path-title{text-align:center;max-width:680px;margin:0 auto 38px}
+.path-title h2{color:#241a2e}
+.path-title p{color:#756b7e}
+.path-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.path-card{padding:23px 20px 20px;background:#fff;border:1px solid #e8deef;border-radius:14px;min-height:210px;display:flex;flex-direction:column;transition:.25s;box-shadow:0 10px 30px #241a2e08}
+.path-card:hover{transform:translateY(-6px);border-color:#a77be9;box-shadow:0 18px 40px #241a2e15}
+.path-card>span{font:800 12px Manrope;color:#8b55cf}
+.path-card b{font:700 17px Manrope;margin:22px 0 7px;color:#281c34}
+.path-card small{font-size:12px;line-height:1.55;color:#756b7e}
+.path-card i{font-style:normal;font-size:9px;letter-spacing:1.5px;font-weight:700;color:#8650c7;margin-top:auto;padding-top:18px}
+@keyframes revealIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.path-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.experience,.path-section{padding:75px 20px}.myth-grid{grid-template-columns:1fr}.myth-card{min-height:190px}.path-grid{grid-template-columns:1fr}.path-card{min-height:175px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
