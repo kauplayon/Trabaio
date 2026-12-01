@@ -28,6 +28,8 @@ def security_headers(response):
         response.headers["Access-Control-Allow-Origin"] = SITE_ORIGIN
         response.headers["Access-Control-Allow-Credentials"] = "true"
         response.headers["Vary"] = "Origin"
+    response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "same-origin"
@@ -142,7 +144,7 @@ def admin_page():
 def admin_login():
     if not admin_ready():
         return jsonify({"error": "Acesso administrativo ainda não configurado pela escola."}), 503
-    if request.headers.get("Origin") not in (None, SITE_ORIGIN):
+    if request.headers.get("Origin") not in (None, request.host_url.rstrip("/")):
         return jsonify({"error": "Origem não autorizada."}), 403
     password = str((request.get_json(silent=True) or {}).get("password", ""))
     if not check_password_hash(os.environ["ADMIN_PASSWORD_HASH"], password):
