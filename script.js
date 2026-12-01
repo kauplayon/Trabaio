@@ -107,8 +107,27 @@ if(reportModal&&openReportButton&&reportForm){
   openReportButton.addEventListener("click",openReport);
   reportModal.querySelectorAll("[data-close-report]").forEach(button=>button.addEventListener("click",closeReport));
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&reportModal.classList.contains("open"))closeReport();});
-  reportForm.addEventListener("submit",event=>{
+  reportForm.addEventListener("submit",async event=>{
     event.preventDefault();
-    reportStatus.textContent="Este formulário é apenas demonstrativo: suas respostas não foram enviadas nem salvas. Para receber apoio, converse diretamente com um adulto de confiança ou com a coordenação da escola.";
+    const submitButton=reportForm.querySelector('button[type="submit"]');
+    const payload={
+      name:document.getElementById("reportName").value.trim(),
+      description:document.getElementById("reportDescription").value.trim(),
+      support:document.getElementById("reportSupport").value
+    };
+    if(payload.description.length<10){reportStatus.textContent="Escreva uma descrição com pelo menos 10 caracteres.";return;}
+    submitButton.disabled=true;
+    reportStatus.textContent="Verificando disponibilidade do canal...";
+    try{
+      const response=await fetch("https://sua-voz-importa-api.onrender.com/api/reports",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||"Não foi possível enviar o relato.");
+      reportStatus.textContent="Relato recebido pela equipe responsável. Se houver risco imediato, procure pessoalmente um adulto da escola.";
+      reportForm.reset();
+    }catch(error){
+      reportStatus.textContent=error.message+" Para receber ajuda agora, procure diretamente a gestão ou um adulto de confiança.";
+    }finally{submitButton.disabled=false;}
   });
 }
