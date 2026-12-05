@@ -89,10 +89,10 @@ const quiz = [
  {q:"Dois colegas discordam uma vez sobre uma atividade e conseguem conversar em condições semelhantes. Isso, por si só, caracteriza bullying?",a:["Sim, qualquer discordância é bullying.","Não necessariamente; um conflito pontual não é o mesmo que intimidação repetida com desequilíbrio de poder.","Sim, desde que outras pessoas tenham visto."],correct:1,why:"Um desentendimento isolado pode ser um conflito. Bullying envolve repetição e desequilíbrio de poder, embora qualquer conflito deva ser tratado com respeito."},
  {q:"Uma pessoa conta que está sofrendo intimidação, mas pede que você não espalhe a história. Como agir?",a:["Publicar o caso para chamar atenção.","Prometer segredo absoluto, mesmo se houver risco.","Ouvir com respeito, não divulgar e ajudar a procurar um adulto de confiança."],correct:2,why:"Respeite a privacidade e não exponha a pessoa. Se houver risco ou necessidade de proteção, procure um adulto responsável e explique que talvez seja preciso compartilhar o mínimo necessário para conseguir ajuda."}
 ];
-let current=0,selected=null,score=0,quizFinished=false;
+let current=0,selected=null,score=0;
 const qEl=document.getElementById("question"),aEl=document.getElementById("answers"),countEl=document.getElementById("questionCount"),progressEl=document.getElementById("progress"),feedbackEl=document.getElementById("feedback"),nextBtn=document.getElementById("nextQuestion");
 function renderQuestion(){
- const item=quiz[current];selected=null;countEl.textContent=`PERGUNTA ${current+1} DE ${quiz.length}`;progressEl.style.width=`${((current+1)/quiz.length)*100}%`;qEl.textContent=item.q;aEl.innerHTML="";feedbackEl.textContent="Escolha uma resposta para continuar.";nextBtn.disabled=true;nextBtn.textContent=current===quiz.length-1?"Ver resultado":"Próxima →";
+ const item=quiz[current];selected=null;countEl.textContent=`PERGUNTA ${current+1} DE ${quiz.length}`;progressEl.style.width=`${((current+1)/quiz.length)*100}%`;qEl.textContent=item.q;aEl.replaceChildren();feedbackEl.textContent="Escolha uma resposta para continuar.";nextBtn.disabled=true;nextBtn.textContent=current===quiz.length-1?"Ver resultado":"Próxima →";
  item.a.forEach((answer,index)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=answer;btn.addEventListener("click",()=>chooseAnswer(index));aEl.appendChild(btn);});
 }
 function chooseAnswer(index){
@@ -102,9 +102,20 @@ function chooseAnswer(index){
 nextBtn.addEventListener("click",()=>{
  if(selected===null)return;
  if(current<quiz.length-1){current++;renderQuestion();return;}
- quizFinished=true;
+
  qEl.textContent=`Você acertou ${score} de ${quiz.length} perguntas!`;
-  aEl.innerHTML="<p class='result-copy'>Chegar ao fim deste quiz é uma oportunidade de transformar informação em atitude. Reconhecer o bullying é importante, mas fazer escolhas respeitosas todos os dias é o que ajuda a construir uma escola mais segura para todos.</p><div class='quiz-result-note'><strong>Uma mensagem importante:</strong><br><br>Não pratique bullying. Não use apelidos ofensivos, palavras ou atitudes para humilhar, excluir, ameaçar ou intimidar alguém. O que parece uma brincadeira para uma pessoa pode causar sofrimento para outra. Respeite as diferenças, pense antes de falar e não incentive agressões — nem presencialmente, nem pela internet. Se presenciar uma situação, não ria, não compartilhe e não incentive. Ofereça apoio com respeito e procure um professor, coordenador ou adulto de confiança. Se você percebeu que magoou alguém, interrompa a atitude, reconheça o impacto e procure mudar seu comportamento. Ninguém merece sentir medo ou ser excluído na escola. Todos têm o direito de aprender em um ambiente seguro, respeitoso e acolhedor. <strong>Bullying não é brincadeira. Respeito é responsabilidade de todos.</strong></div>";
+  const resultCopy=document.createElement("p");
+  resultCopy.className="result-copy";
+  resultCopy.textContent="Chegar ao fim deste quiz é uma oportunidade de transformar informação em atitude. Reconhecer o bullying é importante, mas fazer escolhas respeitosas todos os dias é o que ajuda a construir uma escola mais segura para todos.";
+  const resultNote=document.createElement("div");
+  resultNote.className="quiz-result-note";
+  const noteHeading=document.createElement("strong");
+  noteHeading.textContent="Uma mensagem importante:";
+  const noteBody=document.createTextNode("Não pratique bullying. Não use apelidos ofensivos, palavras ou atitudes para humilhar, excluir, ameaçar ou intimidar alguém. O que parece uma brincadeira para uma pessoa pode causar sofrimento para outra. Respeite as diferenças, pense antes de falar e não incentive agressões — nem presencialmente, nem pela internet. Se presenciar uma situação, não ria, não compartilhe e não incentive. Ofereça apoio com respeito e procure um professor, coordenador ou adulto de confiança. Se você percebeu que magoou alguém, interrompa a atitude, reconheça o impacto e procure mudar seu comportamento. Ninguém merece sentir medo ou ser excluído na escola. Todos têm o direito de aprender em um ambiente seguro, respeitoso e acolhedor.");
+  const noteEnding=document.createElement("strong");
+  noteEnding.textContent="Bullying não é brincadeira. Respeito é responsabilidade de todos.";
+  resultNote.append(noteHeading,document.createElement("br"),document.createElement("br"),noteBody,document.createElement("br"),noteEnding);
+  aEl.replaceChildren(resultCopy,resultNote);
  countEl.textContent="QUIZ CONCLUÍDO";progressEl.style.width="100%";
  feedbackEl.textContent="Leve essa mensagem com você: respeito também se demonstra nas atitudes do dia a dia.";
  nextBtn.hidden=true;

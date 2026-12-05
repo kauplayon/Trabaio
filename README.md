@@ -1,14 +1,14 @@
 # SUA VOZ IMPORTA
 
-Site estático de conscientização e prevenção ao bullying. Desenvolvido em HTML, CSS e JavaScript puro.
+Site estático de conscientização e prevenção ao bullying, feito em HTML, CSS e JavaScript.
 
 ## Publicação no Render
 - Tipo: Static Site
 - Branch: main
-- Build command: deixar vazio
+- Build command: vazio
 - Publish directory: .
 
-## Canal de relato
-O botão de relato está propositalmente sem formulário conectado. Antes de divulgar um formulário, a escola deve aprová-lo, definir quem acompanhará as respostas, restringir o acesso e explicar os limites de confidencialidade. Para conectar um formulário aprovado, altere `SCHOOL_REPORT_FORM_URL` no arquivo `script.js`.
+## Privacidade e canal externo
+A página não possui campos de relato, não envia dados para uma API e não armazena respostas. O botão “Denuncie” abre o Google Form configurado em `index.html`; o formulário é administrado pelo Google. Antes de divulgá-lo, a escola deve verificar a coleta de e-mail/identificação, definir quem acompanhará as respostas e explicar os limites de confidencialidade.
 
-O site não coleta nem envia dados pessoais.
+Os arquivos do site são carregados da própria origem. O Google Form só é aberto quando a pessoa escolhe continuar.
