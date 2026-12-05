@@ -21,14 +21,16 @@ themeToggle.addEventListener("click", () => {
 
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
-menuToggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
+function setMenuOpen(open) {
+  nav.classList.toggle("open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+menuToggle.addEventListener("click", () => setMenuOpen(!nav.classList.contains("open")));
+nav.querySelectorAll("a, .nav-report").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("open")) setMenuOpen(false);
 });
-nav.querySelectorAll("a, .nav-report").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
 
 const bullyingDetails = {
   apelidos: { title: "Apelidos", copy: "Apelidos ofensivos repetidos podem humilhar e afetar a autoestima." },
@@ -74,7 +76,7 @@ welcomeButton.addEventListener("click", () => {
   welcomeButton.textContent = "Acolhido";
   welcomeButton.disabled = true;
   document.getElementById("studentCaption").textContent = "COM O GRUPO";
-  document.getElementById("supportMessage").textContent = "Você não precisa passar por isso sozinho. Procure alguém de confiança.";
+  document.getElementById("supportMessage").textContent = "Você merece apoio. Fale com alguém de confiança.";
 });
 
 const quiz = [

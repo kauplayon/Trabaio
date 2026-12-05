@@ -272,3 +272,30 @@ body.modal-open{overflow:hidden}
 .conversation-guidance strong{color:#e0ccf4}
 @media(max-width:800px){.conversation-activity{grid-template-columns:1fr;gap:16px;padding:23px}.conversation-prompt-card{min-height:185px}.conversation-prompt{font-size:18px}}
 @media(max-width:560px){.conversation-activity{margin-top:30px;padding:18px}.conversation-copy h3{font-size:24px}.conversation-copy p{font-size:13px}.conversation-prompt-card{padding:17px}.conversation-prompt{font-size:17px}.conversation-next{width:100%;justify-content:center}}
+
+/* Ajustes móveis: cabeçalho compacto e controles confortáveis ao toque */
+@media(max-width:520px){
+  .topbar{height:72px;padding-inline:16px;gap:8px}
+  .topbar nav{top:72px;max-height:calc(100vh - 72px);overflow:auto;padding:12px 16px 16px;gap:8px}
+  .topbar nav a{display:flex;align-items:center;min-height:44px}
+  .brand{gap:8px;font-size:11px;letter-spacing:.9px;white-space:nowrap}
+  .brand-logo{width:28px;height:28px}
+  .header-controls{gap:8px;flex:0 0 auto}
+  .theme-toggle,.menu-toggle{min-width:44px;min-height:44px}
+  .theme-toggle{width:44px;height:44px}
+  .menu-toggle{display:grid;place-items:center;padding:0}
+  .actions .btn{min-height:48px}
+  .issue-tab{min-height:44px;font-size:10px}
+  .hero-art.bullying-art{height:476px}
+  .student-scene{height:416px}
+  .bullying-explanation{top:116px;min-height:80px}
+  .support-message{font-size:9px}
+  .welcome-button{min-width:74px;min-height:44px;padding:8px 11px;font-size:10px}
+  .nav-report{min-height:44px}
+  .report-close{display:grid;place-items:center;right:10px;top:8px;min-width:44px;min-height:44px}
+  .report-actions .btn,.conversation-next{min-height:48px}
+}
+.theme-toggle:focus-visible,.menu-toggle:focus-visible,.topbar nav a:focus-visible,
+.nav-report:focus-visible,.btn:focus-visible,.answer:focus-visible,.conversation-next:focus-visible{
+  outline:3px solid #d5b3ff;outline-offset:3px
+}
