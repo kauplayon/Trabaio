@@ -128,6 +128,38 @@ document.querySelectorAll(".myth-card").forEach(card=>{
   });
 });
 
+
+/* Perguntas sorteadas localmente para incentivar conversa em grupo. */
+const conversationQuestions = [
+  "Como apoiar alguém que ficou de fora, respeitando o que essa pessoa quer?",
+  "O que fazer quando uma mensagem no grupo da turma vira motivo de humilhação?",
+  "Como perceber que uma brincadeira deixou de ser divertida para alguém?",
+  "Que atitude de quem presencia pode ajudar sem aumentar o risco?",
+  "Como recomeçar uma conversa depois de ter magoado alguém?",
+  "O que torna mais fácil pedir ajuda a um adulto de confiança?",
+  "Como a turma pode receber bem alguém novo?",
+  "O que podemos fazer para que piadas sobre diferenças não virem humilhação?"
+];
+const conversationPrompt = document.getElementById("conversationPrompt");
+const conversationNext = document.getElementById("conversationNext");
+let conversationDeck = [];
+let currentConversationQuestion = conversationPrompt.textContent.trim();
+function drawConversationQuestion() {
+  if (conversationDeck.length === 0) {
+    conversationDeck = conversationQuestions.slice();
+    for (let i = conversationDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [conversationDeck[i], conversationDeck[j]] = [conversationDeck[j], conversationDeck[i]];
+    }
+    if (conversationDeck[conversationDeck.length - 1] === currentConversationQuestion) {
+      [conversationDeck[0], conversationDeck[conversationDeck.length - 1]] = [conversationDeck[conversationDeck.length - 1], conversationDeck[0]];
+    }
+  }
+  currentConversationQuestion = conversationDeck.pop();
+  conversationPrompt.textContent = currentConversationQuestion;
+}
+conversationNext.addEventListener("click", drawConversationQuestion);
+
 /* Denuncie abre um aviso e encaminha ao Google Form existente. */
 const reportModal = document.getElementById("reportModal");
 const openReportButton = document.getElementById("openReport");
