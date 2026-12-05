@@ -25,10 +25,58 @@ menuToggle.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
 });
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+nav.querySelectorAll("a, .nav-report").forEach(link => link.addEventListener("click", () => {
   nav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
 }));
+
+const bullyingDetails = {
+  apelidos: { title: "Apelidos", copy: "Apelidos ofensivos repetidos podem humilhar e afetar a autoestima." },
+  exclusao: { title: "Exclusão", copy: "Deixar alguém de fora de propósito, repetidamente, também pode machucar." },
+  humilhacao: { title: "Humilhação", copy: "Ridicularizar, espalhar boatos ou expor alguém para constranger causa sofrimento." },
+  cyberbullying: { title: "Cyberbullying", copy: "Agressões por mensagens, redes sociais ou grupos também precisam de apoio." }
+};
+const bullyingTabs = [...document.querySelectorAll("[data-bullying]")];
+const bullyingType = document.getElementById("bullyingType");
+const bullyingCopy = document.getElementById("bullyingCopy");
+const bullyingPanel = document.getElementById("bullyingExplanation");
+function selectBullyingTab(tab, focus = false) {
+  const detail = bullyingDetails[tab.dataset.bullying];
+  if (!detail) return;
+  bullyingTabs.forEach(item => {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+  bullyingPanel.setAttribute("aria-labelledby", tab.id);
+  bullyingType.textContent = detail.title;
+  bullyingCopy.textContent = detail.copy;
+  if (focus) tab.focus();
+}
+bullyingTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectBullyingTab(tab));
+  tab.addEventListener("keydown", event => {
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % bullyingTabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + bullyingTabs.length) % bullyingTabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = bullyingTabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectBullyingTab(bullyingTabs[next], true);
+  });
+});
+const welcomeButton = document.getElementById("welcomeButton");
+welcomeButton.addEventListener("click", () => {
+  const scene = document.querySelector(".student-scene");
+  scene.classList.add("is-welcomed");
+  welcomeButton.setAttribute("aria-pressed", "true");
+  welcomeButton.textContent = "Acolhido";
+  welcomeButton.disabled = true;
+  document.getElementById("studentCaption").textContent = "COM O GRUPO";
+  document.getElementById("supportMessage").textContent = "Você não precisa passar por isso sozinho. Procure alguém de confiança.";
+});
+
 const quiz = [
  {q:"Qual alternativa descreve melhor o bullying?",a:["Uma discordância isolada entre colegas.","Intimidação repetida com desequilíbrio de poder.","Uma brincadeira que todos apreciam."],correct:1,why:"Bullying envolve intimidação repetida e desequilíbrio de poder."},
  {q:"O que fazer ao presenciar bullying?",a:["Compartilhar a situação para mais pessoas verem.","Incentivar quem está praticando.","Não incentivar e procurar um adulto responsável."],correct:2,why:"Não compartilhe a humilhação. Apoie a pessoa e procure um adulto responsável."},
@@ -80,54 +128,44 @@ document.querySelectorAll(".myth-card").forEach(card=>{
   });
 });
 
-/*
- * TEXTO DE APOIO EDITÁVEL:
- * Para mudar a orientação exibida na janela "Denuncie", edite somente o texto abaixo.
- */
-const REPORT_SUPPORT_MESSAGE = "Como funciona o apoio: procure um professor, coordenador ou adulto de confiança para conversar em particular. A pessoa responsável deve ouvir sem julgamentos, respeitar sua privacidade e explicar quais serão os próximos passos. Se houver risco à segurança de alguém, um adulto responsável deverá ajudar a proteger a pessoa.";
-const reportModal=document.getElementById("reportModal");
-const openReportButton=document.getElementById("openReport");
-const reportForm=document.getElementById("reportForm");
-const reportSupportText=document.getElementById("reportSupportText");
-const reportStatus=document.getElementById("reportFormStatus");
-if(reportModal&&openReportButton&&reportForm){
-  reportSupportText.textContent=REPORT_SUPPORT_MESSAGE;
-  function openReport(){
+/* Denuncie abre um aviso e encaminha ao Google Form existente. */
+const reportModal = document.getElementById("reportModal");
+const openReportButton = document.getElementById("openReport");
+const closeReportButton = document.getElementById("closeReport");
+if (reportModal && openReportButton && closeReportButton) {
+  const reportDialog = reportModal.querySelector(".report-dialog");
+  const closeTargets = reportModal.querySelectorAll("[data-close-report]");
+  const focusableInReport = () => [...reportDialog.querySelectorAll('a[href], button:not([disabled])')];
+  function openReport() {
     reportModal.classList.add("open");
-    reportModal.setAttribute("aria-hidden","false");
+    reportModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
-    document.getElementById("reportName").focus();
+    closeReportButton.focus();
   }
-  function closeReport(){
+  function closeReport() {
     reportModal.classList.remove("open");
-    reportModal.setAttribute("aria-hidden","true");
+    reportModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
     openReportButton.focus();
   }
-  openReportButton.addEventListener("click",openReport);
-  reportModal.querySelectorAll("[data-close-report]").forEach(button=>button.addEventListener("click",closeReport));
-  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&reportModal.classList.contains("open"))closeReport();});
-  reportForm.addEventListener("submit",async event=>{
-    event.preventDefault();
-    const submitButton=reportForm.querySelector('button[type="submit"]');
-    const payload={
-      name:document.getElementById("reportName").value.trim(),
-      description:document.getElementById("reportDescription").value.trim(),
-      support:document.getElementById("reportSupport").value
-    };
-    if(payload.description.length<10){reportStatus.textContent="Escreva uma descrição com pelo menos 10 caracteres.";return;}
-    submitButton.disabled=true;
-    reportStatus.textContent="Verificando disponibilidade do canal...";
-    try{
-      const response=await fetch("https://sua-voz-importa-api.onrender.com/api/reports",{
-        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
-      });
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(result.error||"Não foi possível enviar o relato.");
-      reportStatus.textContent="Relato recebido pela equipe responsável. Se houver risco imediato, procure pessoalmente um adulto da escola.";
-      reportForm.reset();
-    }catch(error){
-      reportStatus.textContent=error.message+" Para receber ajuda agora, procure diretamente a gestão ou um adulto de confiança.";
-    }finally{submitButton.disabled=false;}
+  openReportButton.addEventListener("click", openReport);
+  closeTargets.forEach(button => button.addEventListener("click", closeReport));
+  document.addEventListener("keydown", event => {
+    if (!reportModal.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeReport();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusableInReport();
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 }

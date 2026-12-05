@@ -15,7 +15,7 @@
   <a class="brand" href="#inicio"><img class="brand-logo" src="logo.svg" alt=""><span>SUA VOZ <b>IMPORTA</b></span></a>
   <div class="header-controls"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Modo escuro</span></button>
   <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button></div>
-  <nav id="nav"><a href="#explore">Explore</a><a href="#entenda">Entenda</a><a href="#como-agir">Como agir</a><a href="#apoio">Peça ajuda</a><a href="#quiz">Quiz</a><a class="nav-report" href="https://forms.gle/Ps5gYuPDFSY2tDS77" target="_blank" rel="noopener noreferrer">Denuncie</a></nav>
+  <nav id="nav"><a href="#explore">Explore</a><a href="#entenda">Entenda</a><a href="#como-agir">Como agir</a><a href="#apoio">Peça ajuda</a><a href="#quiz">Quiz</a><button class="nav-report" id="openReport" type="button">Denuncie</button></nav>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -23,20 +23,29 @@
     <span class="eyebrow"><i></i> UMA CAMPANHA CONTRA O SILÊNCIO</span>
     <h1>Bullying não é<br>brincadeira.<br><em>Respeito muda<br>tudo.</em></h1>
     <p>Apelidos que machucam, exclusão, ameaças e humilhações não são brincadeira. O bullying afeta quem passa por isso — e toda a comunidade escolar pode ajudar a mudar essa realidade.</p>
-    <div class="actions"><a class="btn primary" href="#manifesto">Entre nessa conversa <span>↘</span></a><a class="btn outline" href="#entenda">Entenda o bullying</a></div><div class="hero-note"><span class="pulse-dot"></span> UM ESPAÇO DE RESPEITO COMEÇA COM VOCÊ</div>
+    <div class="actions"><a class="btn primary" href="#manifesto">Entre nessa conversa <span>↘</span></a><a class="btn outline" href="#entenda">Entenda o bullying</a></div>
+    <div class="hero-pills" aria-label="Informações importantes"><span>Privacidade</span><span>Acolhimento</span><span>4 formas de bullying</span></div><div class="hero-note"><span class="pulse-dot"></span> UM ESPAÇO DE RESPEITO COMEÇA COM VOCÊ</div>
   </div>
-  <div class="hero-art bullying-art" role="img" aria-label="Ilustração de estudantes: uma pessoa está isolada enquanto colegas se aproximam para oferecer apoio">
-    <div class="scene-glow"></div>
-    <div class="scene-label label-top">NA ESCOLA, ISSO TAMBÉM ACONTECE</div>
+  <div class="hero-art bullying-art" role="group" aria-label="Cartão interativo sobre formas de bullying e acolhimento">
+    <div class="scene-glow" aria-hidden="true"></div>
+    <div class="scene-label">NA ESCOLA, ISSO TAMBÉM ACONTECE</div>
     <div class="student-scene">
-      <div class="student student-alone"><span class="student-head"></span><span class="student-body"></span><span class="student-caption">QUEM É EXCLUÍDO</span></div>
-      <div class="speech-bubble bubble-hurt">“Era só uma brincadeira...”</div>
-      <div class="student student-support student-left"><span class="student-head"></span><span class="student-body"></span></div>
-      <div class="student student-support student-right"><span class="student-head"></span><span class="student-body"></span></div>
-      <div class="support-message">VOCÊ NÃO ESTÁ SOZINHO</div>
+      <div class="issue-tabs" role="tablist" aria-label="Formas de bullying">
+        <button class="issue-tab" type="button" role="tab" id="tab-apelidos" aria-selected="false" aria-controls="bullyingExplanation" tabindex="-1" data-bullying="apelidos">Apelidos</button>
+        <button class="issue-tab" type="button" role="tab" id="tab-exclusao" aria-selected="true" aria-controls="bullyingExplanation" tabindex="0" data-bullying="exclusao">Exclusão</button>
+        <button class="issue-tab" type="button" role="tab" id="tab-humilhacao" aria-selected="false" aria-controls="bullyingExplanation" tabindex="-1" data-bullying="humilhacao">Humilhação</button>
+        <button class="issue-tab" type="button" role="tab" id="tab-cyberbullying" aria-selected="false" aria-controls="bullyingExplanation" tabindex="-1" data-bullying="cyberbullying">Cyberbullying</button>
+      </div>
+      <div class="bullying-explanation" id="bullyingExplanation" role="tabpanel" aria-labelledby="tab-exclusao" aria-live="polite">
+        <strong class="explanation-type" id="bullyingType">Exclusão</strong>
+        <p id="bullyingCopy">Deixar alguém de fora de propósito, repetidamente, também pode machucar.</p>
+      </div>
+      <div class="student student-alone" id="isolatedStudent" aria-hidden="true"><span class="student-head"></span><span class="student-body"></span><span class="student-caption" id="studentCaption">QUEM É EXCLUÍDO</span></div>
+      <div class="student student-support student-left" aria-hidden="true"><span class="student-head"></span><span class="student-body"></span></div>
+      <div class="student student-support student-right" aria-hidden="true"><span class="student-head"></span><span class="student-body"></span></div>
+      <div class="support-message" id="supportMessage" role="status" aria-live="polite">UM GESTO DE APOIO PODE FAZER DIFERENÇA</div>
+      <button class="welcome-button" id="welcomeButton" type="button" aria-pressed="false">Acolher</button>
     </div>
-    <div class="issue-tag tag-one">EXCLUSÃO</div><div class="issue-tag tag-two">APELIDOS</div><div class="issue-tag tag-three">HUMILHAÇÃO</div>
-    <div class="scene-bottom"><span>PERCEBA</span><i></i><span>ACOLHA</span><i></i><span>PEÇA AJUDA</span></div>
   </div>
   <a class="scroll" href="#entenda">ROLE PARA DESCOBRIR ↓</a>
 </section>
@@ -93,30 +102,17 @@
  
 <div class="report-modal" id="reportModal" aria-hidden="true">
   <div class="report-backdrop" data-close-report></div>
-  <section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
-    <button class="report-close" type="button" aria-label="Fechar janela" data-close-report>×</button>
-    <span class="eyebrow">CANAL DE ACOLHIMENTO</span>
-    <h2 id="reportTitle">Conte o que aconteceu.</h2>
-    <p class="report-intro">Preencha os campos abaixo para organizar o que deseja contar. Você não precisa escrever nada que não se sinta confortável em compartilhar.</p>
-    <div class="editable-support" id="reportSupportText">Como funciona o apoio: procure um professor, coordenador ou adulto de confiança para conversar em particular. A pessoa responsável deve ouvir sem julgamentos, respeitar sua privacidade e explicar quais serão os próximos passos. Se houver risco à segurança de alguém, um adulto responsável deverá ajudar a proteger a pessoa.</div>
-    <form id="reportForm">
-      <label for="reportName">Seu nome (opcional)</label>
-      <input id="reportName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Como podemos chamar você?">
-      <label for="reportDescription">Descrição do ocorrido</label>
-      <textarea id="reportDescription" name="description" rows="4" maxlength="1500" required placeholder="Conte, se quiser, o que aconteceu. Evite incluir dados pessoais de outras pessoas."></textarea>
-      <label for="reportSupport">Que tipo de apoio você gostaria de receber?</label>
-      <select id="reportSupport" name="support" required>
-        <option value="">Selecione uma opção</option>
-        <option>Conversar em particular com um adulto da escola</option>
-        <option>Orientação sobre como agir</option>
-        <option>Ajuda para comunicar a situação à coordenação</option>
-        <option>Apoio para outra pessoa</option>
-        <option>Ainda não sei</option>
-      </select>
-      <p class="report-privacy-note"><strong>Importante:</strong> o canal digital ainda não foi ativado pela escola. Não envie informações pessoais por este formulário. Para pedir ajuda agora, converse diretamente com a gestão, um professor ou outro adulto de confiança. Relatos urgentes devem ser comunicados pessoalmente a um adulto responsável.</p>
-      <div class="report-form-status" id="reportFormStatus" role="status" aria-live="polite"></div>
-      <div class="report-actions"><button class="btn outline report-cancel" type="button" data-close-report>Cancelar</button><button class="btn primary" type="submit">Concluir</button></div>
-    </form>
+  <section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle" aria-describedby="reportDescription">
+    <button class="report-close" id="closeReport" type="button" aria-label="Fechar janela" data-close-report>×</button>
+    <span class="eyebrow">ANTES DE CONTINUAR</span>
+    <h2 id="reportTitle">Use o formulário com atenção.</h2>
+    <p class="report-intro" id="reportDescription">Este site não envia nem acompanha relatos. O botão abaixo abre um Google Form externo.</p>
+    <p class="report-privacy-note"><strong>Privacidade:</strong> antes de preencher, confira no próprio formulário se ele exige login ou coleta e-mail ou outros dados de identificação. Compartilhe apenas o que se sentir confortável em informar.</p>
+    <p class="report-emergency-note"><strong>Este formulário não é um canal de emergência.</strong> Se alguém estiver em perigo imediato, procure agora um adulto responsável ou o serviço de emergência da sua região.</p>
+    <div class="report-actions">
+      <button class="btn outline report-cancel" type="button" data-close-report>Voltar</button>
+      <a class="btn primary" href="https://forms.gle/Ps5gYuPDFSY2tDS77" target="_blank" rel="noopener noreferrer">Continuar para o Google Form <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 </div>
 <script src="script.js"></script>
